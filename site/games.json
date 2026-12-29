@@ -5,6 +5,7 @@
       "model": "TB323FU",
       "processor": "Snapdragon 8 Elite Gen 5 (SM8850P)",
       "gpu": "Adreno 840, Vulkan 1.4",
+      "memory": "12 GB",
       "screen": "3040 × 1904, up to 165 Hz",
       "android": "17"
     }
@@ -158,7 +159,7 @@
             ["Preset", "Low"],
             ["Upscaling", "FSR 2, Performance"]
           ],
-          "how": "The game's benchmark with external cooling. Expect noticeable pauses in busy scenes."
+          "how": "The game's benchmark with external cooling. Expect noticeable pauses in busy scenes. The game nearly fills this tablet's 12 GB of memory, which adds to them, so we expect a device with 16 GB or more to run it better. We have not tried one."
         }
       ],
       "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/6399de67cce3cecadce7900e03f6e09ff910a235/library_capsule.jpg",

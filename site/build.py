@@ -172,6 +172,7 @@ def index(data):
 </ul>
 <p class="none" role="status" hidden>No game here matches. Try another name or choose All.</p>
 <p class="note">Playable means we reached gameplay and could play the scenes listed. Other levels, game updates and devices may behave differently.</p>
+<p class="note">Our tablet has 12 GB of memory. Large games such as Cyberpunk 2077 nearly fill it, so more memory should help them.</p>
 </section>
 <section class="how">
 <div><h2>How it works</h2>
@@ -206,7 +207,7 @@ def game_page(data, game, patches):
 {facts('Performance', [*report['scenes'], ['Resolution', report['output']]])}
 {facts('Steamroid settings', report['steamroid'])}
 {facts('Settings in the game', report['game_settings'])}
-{facts('Hardware', [['Processor', device['processor']], ['GPU', device['gpu']], ['Screen', device['screen']], ['Android', device['android']], ['Model', device['model']]])}
+{facts('Hardware', [['Processor', device['processor']], ['GPU', device['gpu']], ['Memory', device['memory']], ['Screen', device['screen']], ['Android', device['android']], ['Model', device['model']]])}
 {facts('Tested with', [['Black', report['black']], ['Date', month(report['date'])]])}
 </div>
 </article>''')

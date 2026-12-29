@@ -39,7 +39,9 @@ You supply your own games. Games with anti-cheat do not open, and many others ha
 
 ## Tested games
 
-All on a Lenovo Legion Tab Gen 5 (Snapdragon 8 Elite Gen 5, Adreno 840). Open a game for the hardware, the settings and how we measured it.
+All on a Lenovo Legion Tab Gen 5 (Snapdragon 8 Elite Gen 5, Adreno 840, 12 GB of memory). Open a game for the hardware, the settings and how we measured it.
+
+Large games such as Cyberpunk 2077 nearly fill those 12 GB, which adds to their pauses. We expect them to run better with 16 GB or more, but have not tried it.
 
 <!-- games -->
 | Game | Result | Resolution | Frame rate |
