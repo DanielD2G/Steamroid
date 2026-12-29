@@ -27,6 +27,12 @@ jobs:
         run: |
           . tools/ci/toolchains.env
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;$CI_ANDROID_NDK_VERSION" "cmake;3.22.1" "platforms;android-34" >/dev/null
+      # Robolectric downloads Android itself during the tests, outside Gradle's cache.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-${{ hashFiles('app/build.gradle') }}
+          restore-keys: robolectric-
       - name: Test the tools
         run: python3 -m unittest discover -s tools/tests
       - name: Test and lint the app
