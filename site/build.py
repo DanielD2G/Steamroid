@@ -174,7 +174,7 @@ def index(data):
 <p class="note">Playable means we reached gameplay and could play the scenes listed. Other levels, game updates and devices may behave differently.</p>
 <p class="note">Our tablet has 12 GB of memory. Large games such as Cyberpunk 2077 nearly fill it, so more memory should help them.</p>
 </section>
-<section class="how">
+<section class="works">
 <div><h2>How it works</h2>
 <p>Steamroid signs in to your account, downloads your games from Steam and keeps your saves in step with Steam's cloud.</p>
 <p>When you press Play, <a href="https://github.com/DanielD2G/black">Black</a> runs the Windows game directly on Android: it translates the processor's instructions to ARM and Direct3D to Vulkan. There is no Linux system, Proton or Steam desktop client to install.</p>
