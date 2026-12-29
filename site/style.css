@@ -62,11 +62,13 @@ kbd { display: grid; place-items: center; width: 1.625rem; height: 1.625rem; bor
 .shots { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem; }
 .shots li { grid-column: span 2; }
 .shots li:nth-child(-n+2) { grid-column: span 3; }
-.shots a { display: block; text-decoration: none; }
+.shots a { position: relative; display: block; text-decoration: none; }
 .shots img, figure img { width: 100%; height: auto; display: block; border-radius: 4px; }
 .shots a:is(:hover, :focus-visible) img { outline: 4px solid #fff; outline-offset: 2px; }
 .shots a:focus-visible { outline: 0; }
-.shots span { display: block; padding: .75rem 0 .5rem; color: var(--dim); }
+.shots .caption { display: block; padding: .75rem 0 .5rem; color: var(--dim); }
+.rate { position: absolute; top: .75rem; left: .75rem; background: var(--bar); color: var(--text); border-radius: 4px; padding: .25rem .625rem; font-size: .9375rem; line-height: 1.4; }
+.rate b { color: #fff; font-size: 1.25rem; font-weight: 800; font-variant-numeric: tabular-nums; }
 .shots strong { display: block; color: #fff; }
 
 /* The tour is laid out as the app's settings: a menu and its page. */

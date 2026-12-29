@@ -36,6 +36,8 @@ def load():
             raise ValueError(f'{name}: needs https images, a Steam app id and at least one report')
         if not (SITE / 'shots' / f"{game['slug']}.webp").is_file():
             raise ValueError(f"{name}: needs a real capture in site/shots/{game['slug']}.webp")
+        if not game.get('shot_fps'):
+            raise ValueError(f'{name}: its capture needs a frame rate in shot_fps')
         for report in game['reports']:
             if set(report) != REPORT:
                 raise ValueError(f'{name}: missing or unknown fields {sorted(set(report) ^ REPORT)}')
@@ -92,6 +94,10 @@ def page(title, description, body, up='', script=''):
 '''
 
 
+def rate(game):
+    return f'<span class="rate"><b>{escape(game["shot_fps"])}</b> FPS</span>'
+
+
 def status(report):
     return f'<span class="status {report["status"]}">{STATUS[report["status"]][0]}</span>'
 
@@ -138,7 +144,7 @@ def index(data):
 <span class="where">{escape(report['output'])}<small>{escape(device)}</small></span>
 <span class="fps"><b>{escape(report['fps'])}</b> FPS</span>
 </a></li>''')
-        shots.append(f'''<li><a href="{game['slug']}/"><img src="shots/{game['slug']}.webp" alt="{escape(game['name'])} running in Steamroid: {escape(game['shot'].lower())}" width="1600" height="900" loading="lazy"><span><strong>{escape(game['name'])}</strong>{escape(game['shot'])}</span></a></li>''')
+        shots.append(f'''<li><a href="{game['slug']}/"><img src="shots/{game['slug']}.webp" alt="{escape(game['name'])} running in Steamroid: {escape(game['shot'].lower())}" width="1600" height="900" loading="lazy">{rate(game)}<span class="caption"><strong>{escape(game['name'])}</strong>{escape(game['shot'])}</span></a></li>''')
     used = [key for key in STATUS if any(g['reports'][0]['status'] == key for g in data['games'])]
     tabs = ''.join(f'<button type="button" data-filter="{key}" aria-pressed="false">{STATUS[key][0]}</button>' for key in used)
     options = ''.join(f'''<li><button type="button" id="tab-{key}" aria-controls="screen-{key}" aria-expanded="{'false' if i else 'true'}"><strong>{title}</strong><span>{text}</span></button>
@@ -151,7 +157,7 @@ def index(data):
 {console(data)}
 <section class="play-shots">
 <h2>Running on the tablet, not on a PC</h2>
-<p>Every picture here is a capture from a Lenovo Legion Tab, taken while we tested and cropped to leave out our readings.</p>
+<p>Every picture here is a capture from a Lenovo Legion Tab, taken while we tested and cropped, with the frame rate from the game's report.</p>
 <ul class="shots">{''.join(shots)}</ul>
 </section>
 <section class="tour">
@@ -231,7 +237,7 @@ def game_page(data, game, patches):
 <p>{status(first)}<span class="big"><b>{escape(first['fps'])}</b> FPS at {escape(first['output'])}</span></p>
 <p class="actions"><a class="button" href="../#games">All games</a><a class="button" href="https://store.steampowered.com/app/{game['app']}/">See on Steam</a></p></div>
 </div>
-<figure><img src="../shots/{game['slug']}.webp" alt="{escape(game['name'])} running in Steamroid" width="1600" height="900"><figcaption>{escape(game['shot'])}, captured on the tablet while testing.</figcaption></figure>
+<figure><img src="../shots/{game['slug']}.webp" alt="{escape(game['name'])} running in Steamroid" width="1600" height="900">{rate(game)}<figcaption>{escape(game['shot'])}, captured on the tablet while testing.</figcaption></figure>
 {chr(10).join(parts)}'''
     return page(f"{game['name']} on Steamroid", f"{STATUS[first['status']][0]} on Android: {first['fps']} FPS at {first['output']}. Hardware and settings used.", body, '../')
 
