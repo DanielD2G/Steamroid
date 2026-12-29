@@ -112,12 +112,6 @@ SCREENS = [
 ]
 
 
-def home_capture(game, device):
-    report = game['reports'][0]
-    return f'''<a class="tablet" href="{game['slug']}/"><img src="home.webp" alt="{escape(game['name'])} on the tablet, with Steamroid's bar showing 165.0 FPS" width="2200" height="1201"></a>
-<p class="under">{escape(game['name'])} running at {escape(report['fps'])} FPS and {escape(report['output'])} on a {escape(device)}. The bar at the top is Steamroid's own.</p>'''
-
-
 def index(data):
     rows, shots = [], []
     for game in data['games']:
@@ -140,11 +134,12 @@ def index(data):
 <div><p class="lead">Steamroid installs the Windows games you own on Steam and runs them on your Android device. No PC, no streaming.</p>
 <p class="actions"><a class="button go" href="{REPO}/releases">Download the APK</a><a class="button" href="#games">See tested games</a></p></div>
 </section>
-{home_capture(data['games'][0], data['devices'][data['games'][0]['reports'][0]['device']]['name'])}
+<div class="tablet"><img src="home.webp" alt="Steamroid's home: the recent games in a row, Play under the chosen one and the news below" width="2210" height="1150"></div>
+<p class="under">Steamroid's home, drawn by the app with sample data.</p>
 <section class="play-shots">
 <h2>Running on the tablet, not on a PC</h2>
 <p>Every picture here is a capture from a Lenovo Legion Tab, taken while we tested and cropped, with the frame rate from the game's report.</p>
-<ul class="shots">{''.join(shots[1:])}</ul>
+<ul class="shots">{''.join(shots)}</ul>
 </section>
 <section class="tour">
 <h2>It feels like a console</h2>
