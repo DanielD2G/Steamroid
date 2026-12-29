@@ -136,6 +136,16 @@ def index(data):
 </section>
 <div class="tablet"><img src="home.webp" alt="Steamroid's home: the recent games in a row, Play under the chosen one and the news below" width="2210" height="1150"></div>
 <p class="under">Steamroid's home, drawn by the app with sample data.</p>
+<section id="hardware" class="needs">
+<h2>What you need</h2>
+<p>We recommend an Adreno 840. It is the only GPU we have tested, so we do not know how games run on other hardware.</p>
+<dl>
+<div><dt>GPU</dt><dd>Adreno 840<small>Recommended</small></dd></div>
+<div><dt>Processor</dt><dd>Snapdragon 8 Elite Gen&nbsp;5<small>The one we tested</small></dd></div>
+<div><dt>Memory</dt><dd>12 GB<small>More should help large games</small></dd></div>
+<div><dt>System</dt><dd>Android 12 or later<small>On an ARM64 device</small></dd></div>
+</dl>
+</section>
 <section class="play-shots">
 <h2>Running on the tablet, not on a PC</h2>
 <p>Every picture here is a capture from a Lenovo Legion Tab, taken while we tested and cropped, with the frame rate from the game's report.</p>
@@ -168,7 +178,7 @@ def index(data):
 <p>Both are open source and still early. Games with anti-cheat do not open, and most others have not been tried yet.</p></div>
 <div><h2>Install it</h2>
 <ol>
-<li>Check that you have Android 12 or later on an ARM64 device.</li>
+<li>Check <a href="#hardware">what you need</a>.</li>
 <li><a href="{REPO}/releases">Download the APK</a> and open it.</li>
 <li>Sign in to Steam with the QR code or your password.</li>
 <li>Install a game and press Play.</li>

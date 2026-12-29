@@ -53,9 +53,18 @@ Large games such as Cyberpunk 2077 nearly fill those 12 GB, which adds to their 
 | **[Cyberpunk 2077](https://danield2g.github.io/Steamroid/cyberpunk-2077/)** | 🟠 Playable with stutter | 1920 × 1080 | 30 FPS |
 <!-- /games -->
 
-## Installing
+## What you need
 
-It needs Android 12 or later and an ARM64 device.
+| | |
+| :--- | :--- |
+| **GPU** | Adreno 840, recommended |
+| **Processor** | Snapdragon 8 Elite Gen 5, the one we tested |
+| **Memory** | 12 GB; more should help large games |
+| **System** | Android 12 or later, on an ARM64 device |
+
+The Adreno 840 is the only GPU we have tested. We do not know how games run on other hardware.
+
+## Installing
 
 1. Download the APK from [Releases](https://github.com/DanielD2G/Steamroid/releases) and open it on the device.
 2. Sign in to Steam.
