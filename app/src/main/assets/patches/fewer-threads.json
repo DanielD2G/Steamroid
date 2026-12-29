@@ -1,0 +1,19 @@
+{
+  "id": "fewer-threads",
+  "version": 1,
+  "name": {"en": "Fewer game threads", "es": "Menos hilos del juego"},
+  "about": {
+    "en": "The game sees five processors and starts fewer worker threads. It can lower the CPU's work and heat.",
+    "es": "El juego ve cinco procesadores y abre menos hilos secundarios. Puede bajar el trabajo de la CPU y el calor."
+  },
+  "changes_image": false,
+  "games": [],
+  "env": {"BLACK_PROCESSORS": "5"},
+  "args": "",
+  "results": [
+    {
+      "app": "1145350", "game": "Hades II", "build": "", "patch": 1, "result": "works", "date": "2026-12-22", "black": "ed9dc70a", "fps": [165, 165],
+      "note": "165 FPS with and without it; CPU per frame from 13.6-13.9 to 11.3 ms. The game's build was not written down."
+    }
+  ]
+}

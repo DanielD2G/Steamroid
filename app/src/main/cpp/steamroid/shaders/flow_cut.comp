@@ -1,0 +1,50 @@
+#version 450
+layout(local_size_x=16, local_size_y=8) in;
+layout(binding=0) uniform sampler2D current;
+layout(binding=5) uniform sampler2D luma;
+layout(binding=6) uniform sampler2D previous;
+layout(binding=8, r8) writeonly uniform image2D cut;
+layout(binding=11) uniform sampler2D motion;
+// X is how much of the picture changed without a motion that explains it, Y how much of it changed.
+shared vec2 stats[128];
+
+float difference(vec3 a, vec3 b) {
+    vec3 d = abs(a - b);
+    return max(d.r, max(d.g, d.b));
+}
+
+vec2 measure(vec2 uv, vec2 pixel) {
+    float change = difference(textureLod(previous, uv, 0).rgb, textureLod(current, uv, 0).rgb);
+    if (change < 0.06) return vec2(0);
+    vec4 tile = texelFetch(motion, ivec2(uv * vec2(textureSize(motion, 0))), 0);
+    vec2 shift = 0.5 * tile.xy * pixel;
+    bool found = tile.z >= 0.30 && difference(textureLod(previous, uv - shift, 0).rgb, textureLod(current, uv + shift, 0).rgb) < 0.14;
+    return vec2(found ? 0.0 : 1.0, 1.0);
+}
+
+// The mask has a cell for each part of the screen: one that no motion explains keeps the previous picture instead of a mosaic of both.
+void main() {
+    uint lane = gl_LocalInvocationIndex;
+    vec2 pixel = 1.0 / vec2(textureSize(luma, 0));
+    ivec2 first = ivec2(gl_LocalInvocationID.xy) * 2;
+    float cells[4];
+    vec2 total = vec2(0);
+    for (int cell = 0; cell < 4; ++cell) {
+        vec2 sum = vec2(0);
+        for (int i = 0; i < 36; ++i)
+            sum += measure((vec2(first + ivec2(cell & 1, cell >> 1)) + (vec2(i % 6, i / 6) + 0.5) / 6.0) / vec2(32, 16), pixel);
+        sum /= 36.0;
+        cells[cell] = smoothstep(0.10, 0.30, sum.x) * smoothstep(0.25, 0.50, sum.x / max(sum.y, 0.01));
+        total += sum;
+    }
+    stats[lane] = total;
+    for (uint stride = 64; stride > 0; stride >>= 1) {
+        barrier();
+        if (lane < stride) stats[lane] += stats[lane + stride];
+    }
+    barrier();
+    vec2 mean = stats[0] / 512.0;
+    bool whole = mean.x > 0.05 && mean.x > 0.5 * mean.y;
+    for (int cell = 0; cell < 4; ++cell)
+        imageStore(cut, first + ivec2(cell & 1, cell >> 1), vec4(whole ? 1.0 : cells[cell]));
+}

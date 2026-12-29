@@ -1,0 +1,7 @@
+[submodule "external/Black"]
+	path = external/Black
+	url = https://github.com/DanielD2G/black.git
+	branch = main
+[submodule "external/ZeroFG"]
+	path = external/ZeroFG
+	url = https://github.com/hy300leosquizz-ctrl/ZeroFG.git

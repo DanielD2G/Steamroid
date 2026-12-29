@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="input_shortcut_guide">Inicio / Guía</string>
+    <string name="input_restore_shortcut">Restaurar valores predeterminados</string>
+</resources>

@@ -1,0 +1,19 @@
+{
+  "id": "unity-graphics-jobs",
+  "version": 1,
+  "name": {"en": "Share rendering across cores", "es": "Repartir el dibujo entre núcleos"},
+  "about": {
+    "en": "The game prepares draw calls on several cores instead of one. This improves frame rates in busy areas.",
+    "es": "El juego prepara los dibujos con varios núcleos en vez de uno. Da más FPS en las zonas cargadas."
+  },
+  "changes_image": false,
+  "games": ["4231820"],
+  "env": {},
+  "args": "-force-gfx-jobs legacy",
+  "results": [
+    {
+      "app": "4231820", "game": "Castlevania Belmont's Curse", "build": "27097039", "patch": 1, "result": "works", "date": "2026-12-28", "black": "7de62765", "fps": [53, 64],
+      "note": "Lenovo Legion, 1920x1080, city statue. Two 60 s runs per setting in ABBA order, 53.48 to 64.46 displayed FPS. 62.45 FPS over 10 min with fewer-threads@1 also enabled. Checked room transitions, combat, respawn, equipment and map."
+    }
+  ]
+}

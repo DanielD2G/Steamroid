@@ -1,0 +1,29 @@
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        def robolectricMirror = providers.gradleProperty('robolectricMavenMirror').orNull
+        if (robolectricMirror) {
+            exclusiveContent {
+                forRepository {
+                    maven {
+                        name = 'robolectricMirror'
+                        url = uri(robolectricMirror)
+                    }
+                }
+                filter { includeGroup 'org.robolectric' }
+            }
+        }
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.name = "Steamroid"
+include ':app'

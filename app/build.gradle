@@ -1,0 +1,228 @@
+plugins {
+    id 'com.android.application'
+}
+apply plugin: 'kotlin-android'
+apply plugin: 'org.jetbrains.kotlin.plugin.compose'
+
+def localBuildOptions = new Properties()
+def localBuildOptionsFile = rootProject.layout.projectDirectory.file('local.properties')
+if (localBuildOptionsFile.asFile.exists()) {
+    localBuildOptions.load(new StringReader(providers.fileContents(localBuildOptionsFile).asText.get()))
+}
+def pythonExecutable = project.findProperty('pythonExecutable')
+    ?: localBuildOptions.getProperty('droiddeck.python', 'python3')
+def ciBuild = providers.environmentVariable('GITHUB_ACTIONS').getOrNull() == 'true'
+
+android {
+    namespace 'com.droiddeck.launcher'
+    compileSdk 34
+    ndkVersion project.findProperty('ndkVersion') ?: providers.fileContents(rootProject.layout.projectDirectory.file('tools/ci/toolchains.env'))
+        .asText.get().readLines().find { it.startsWith('CI_ANDROID_NDK_VERSION=') }.split('=', 2)[1].trim()
+
+    defaultConfig {
+        applicationId "com.danielg.steamroid"
+        minSdkVersion 26
+        targetSdkVersion 34
+        versionCode 22
+        versionName "0.8.0085"
+        buildConfigField "boolean", "CI_BUILD", "${ciBuild}"
+        buildConfigField "String", "SGDB_API_KEY", "\"${System.getenv("SGDB_API_KEY") ?: project.findProperty("sgdbApiKey") ?: ""}\""
+
+        ndk {
+            abiFilters 'arm64-v8a'
+        }
+        externalNativeBuild {
+            cmake {
+                arguments '-DANDROID_STL=c++_shared'
+            }
+        }
+    }
+
+    externalNativeBuild {
+        cmake {
+            path 'src/main/cpp/CMakeLists.txt'
+            version '3.22.1'
+        }
+    }
+
+    signingConfigs {
+        testkey {
+            storeFile file("${rootDir}/keystore/testkey.p12")
+            storeType "PKCS12"
+            storePassword "android"
+            keyAlias "testkey"
+            keyPassword "android"
+            enableV1Signing = true
+            enableV2Signing = true
+            enableV3Signing = true
+        }
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled false
+            signingConfig signingConfigs.testkey
+            def localSuffix = localBuildOptions.getProperty('droiddeck.debugApplicationIdSuffix')
+            if (localSuffix) {
+                applicationIdSuffix localSuffix
+                resValue 'string', 'app_name', 'Steamroid Dev'
+            }
+        }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.testkey
+        }
+    }
+
+    packagingOptions {
+        resources {
+            excludes += ['META-INF/versions/9/OSGI-INF/MANIFEST.MF']
+        }
+        jniLibs {
+            useLegacyPackaging = true
+        }
+    }
+
+    buildFeatures {
+        compose true
+        buildConfig true
+    }
+
+    testOptions {
+        unitTests.returnDefaultValues = true
+        unitTests.includeAndroidResources = true
+        unitTests.all {
+            if (ciBuild) {
+                outputs.upToDateWhen { false }
+                outputs.doNotCacheIf('CI executes the test suite on every run') { true }
+            }
+            maxHeapSize = '2g'
+            maxParallelForks = ciBuild ? 2 : 3
+            def previews = providers.gradleProperty('previews').orNull
+            if (previews != null) systemProperty 'previews', previews
+            def previewArt = providers.gradleProperty('previewArt').orNull
+            if (previewArt != null) systemProperty 'previewArt', previewArt
+            def previewLang = providers.gradleProperty('previewLang').orNull
+            if (previewLang != null) systemProperty 'previewLang', previewLang
+            def jvmTemp = new File(temporaryDir, 'jvm')
+            systemProperty 'java.io.tmpdir', jvmTemp.absolutePath
+            doFirst { jvmTemp.mkdirs() }
+            def logTarget = providers.systemProperty('robolectric.logging').orNull
+            if (logTarget != null) systemProperty 'robolectric.logging', logTarget
+            // Robolectric resolves Android SDK jars inside the test JVM independently of Gradle.
+            def robolectricMirror = providers.gradleProperty('robolectricMavenMirror').orNull
+            if (robolectricMirror) systemProperty 'robolectric.dependency.repo.url', robolectricMirror
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+}
+
+// No instrumented tests; the unused androidTest variant breaks the VS Code Kotlin import.
+androidComponents {
+    beforeVariants(selector().all()) { it.androidTest.enable = false }
+}
+
+def buildInfoDir = layout.buildDirectory.dir('buildInfo')
+def writeBuildInfo = tasks.register('writeBuildInfo', Exec) {
+    description = 'Writes the commit and label that BuildInfo reads.'
+    workingDir rootProject.projectDir
+    outputs.dir(buildInfoDir)
+    outputs.upToDateWhen { false }
+    commandLine pythonExecutable, 'tools/ci/build_info.py', 'app/build/buildInfo/droiddeck-build.properties'
+}
+android.sourceSets.main.resources.srcDir(buildInfoDir)
+tasks.named('preBuild').configure { dependsOn(writeBuildInfo) }
+tasks.configureEach { task ->
+    if (task.name ==~ /process\w+JavaRes/) task.dependsOn(writeBuildInfo)
+}
+
+def rustCrateDir = layout.projectDirectory.dir('src/main/rust/stores')
+def rustJniLibsDir = layout.buildDirectory.dir('rustJniLibs')
+def skipRust = (project.findProperty('skipRust')
+    ?: localBuildOptions.getProperty('droiddeck.skipRust', 'false')).toString().toBoolean()
+def buildRustStores = tasks.register('buildRustStores', Exec) {
+    description = 'Cross-compiles the store download engines (libdroiddeckstores.so) with cargo-ndk.'
+    onlyIf { !skipRust }
+    inputs.files(fileTree(rustCrateDir) { include 'src/**', 'Cargo.toml', 'Cargo.lock' }).withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.property('ndkVersion', android.ndkVersion)
+    if (!skipRust) inputs.property('rustToolchain', providers.exec {
+        environment 'PATH', "${System.getProperty('user.home')}/.cargo/bin${File.pathSeparator}${System.getenv('PATH')}"
+        commandLine 'rustup', 'run', 'stable', 'rustc', '-Vv'
+    }.standardOutput.asText)
+    outputs.dir(rustJniLibsDir)
+    outputs.cacheIf { true }
+    workingDir rustCrateDir
+    def cargoBin = "${System.getProperty('user.home')}/.cargo/bin"
+    environment 'PATH', "${cargoBin}${File.pathSeparator}${System.getenv('PATH')}"
+    environment 'ANDROID_NDK_HOME', android.ndkDirectory.absolutePath
+    environment 'CARGO_TERM_COLOR', 'never'
+    if (!skipRust) environment 'RUSTC', providers.exec {
+        commandLine 'rustup', 'which', '--toolchain', 'stable', 'rustc'
+    }.standardOutput.asText.get().trim()
+    commandLine 'rustup', 'run', 'stable', 'cargo', 'ndk', '--target', 'arm64-v8a', '--platform', '26',
+        '--output-dir', '../../../../build/rustJniLibs',
+        'build', '--release', '--locked'
+}
+if (!skipRust) android.sourceSets.main.jniLibs.srcDir(rustJniLibsDir)
+tasks.named('preBuild').configure { dependsOn(buildRustStores) }
+
+def skipBlack = project.findProperty('skipBlack') == 'true'
+def blackJniLibsDir = layout.buildDirectory.dir('blackJniLibs')
+def buildBlack = tasks.register('buildBlack', Exec) {
+    description = 'Builds Black (external/Black) and its display library.'
+    def blackSource = rootProject.file(providers.environmentVariable('BLACK_SOURCE').getOrElse('external/Black'))
+    inputs.files(fileTree(blackSource) { exclude 'target', '.git', 'docs', '**/*.md', '**/__pycache__' })
+        .withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.files(fileTree('src/main/cpp/steamroid'), rootProject.file('tools/black/build.sh'),
+        fileTree(rootProject.file('external/ZeroFG')) { include 'include/**', 'src/**', 'shaders/prebuilt/**' })
+        .withPathSensitivity(PathSensitivity.NONE)
+    inputs.property('ndk', providers.environmentVariable('BLACK_NDK_HOME').orElse(''))
+    inputs.property('rustflags', providers.environmentVariable('RUSTFLAGS').orElse(''))
+    if (!skipBlack) inputs.property('rustToolchain', providers.exec {
+        environment 'PATH', "${System.getProperty('user.home')}/.cargo/bin${File.pathSeparator}${System.getenv('PATH')}"
+        commandLine 'sh', '-c', 'rustc -Vv'
+    }.standardOutput.asText)
+    outputs.dir(blackJniLibsDir)
+    outputs.cacheIf { true }
+    workingDir rootProject.projectDir
+    commandLine 'bash', 'tools/black/build.sh', 'app/build/blackJniLibs'
+}
+android.sourceSets.main.jniLibs.srcDir(blackJniLibsDir)
+if (!skipBlack) tasks.named('preBuild').configure { dependsOn(buildBlack) }
+
+dependencies {
+    implementation 'com.github.luben:zstd-jni:1.5.7-4@aar'
+    implementation 'org.apache.commons:commons-compress:1.27.1'
+    implementation platform('androidx.compose:compose-bom:2025.02.00')
+    implementation 'androidx.compose.ui:ui'
+    // Preserve the File Manager's pull-to-refresh API while updating Compose's lint detectors.
+    implementation('androidx.compose.material3:material3') {
+        version { strictly '1.2.0' }
+    }
+    constraints {
+        implementation('androidx.compose.material3:material3-android') {
+            version { strictly '1.2.0' }
+        }
+    }
+    implementation 'androidx.compose.ui:ui-tooling-preview'
+    debugImplementation 'androidx.compose.ui:ui-tooling'
+    // Declares the ComponentActivity that createComposeRule launches, for PreviewRenderTest.
+    debugImplementation 'androidx.compose.ui:ui-test-manifest'
+    implementation 'androidx.activity:activity-compose:1.8.2'
+    implementation 'androidx.compose.material:material-icons-extended'
+    implementation 'io.coil-kt:coil-compose:2.6.0'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3'
+    implementation 'com.google.zxing:core:3.5.3'
+
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.16.1'
+    testImplementation 'androidx.compose.ui:ui-test-junit4'
+    testRuntimeOnly 'com.github.luben:zstd-jni:1.5.7-4@jar'
+}

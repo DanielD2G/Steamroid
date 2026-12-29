@@ -1,0 +1,51 @@
+package com.droiddeck.launcher.stores.steam
+
+import java.util.Locale
+
+/** What Steam calls the languages. */
+object SteamLanguage {
+    private val latinAmerica = setOf(
+        "419", "AR", "BO", "CL", "CO", "CR", "CU", "DO", "EC", "GT", "HN", "MX", "NI", "PA", "PE",
+        "PR", "PY", "SV", "US", "UY", "VE",
+    )
+
+    fun forLocale(locale: Locale, region: String? = null): String {
+        val country = locale.country.ifEmpty { region.orEmpty() }
+        return when (locale.language) {
+            "ar" -> "arabic"
+            "bg" -> "bulgarian"
+            "cs" -> "czech"
+            "da" -> "danish"
+            "nl" -> "dutch"
+            "en" -> "english"
+            "fi" -> "finnish"
+            "fr" -> "french"
+            "de" -> "german"
+            "el" -> "greek"
+            "hu" -> "hungarian"
+            "id", "in" -> "indonesian"
+            "it" -> "italian"
+            "ms" -> "malay"
+            "ja" -> "japanese"
+            "ko" -> "koreana"
+            "nb", "no", "nn" -> "norwegian"
+            "pl" -> "polish"
+            "pt" -> if (country == "BR") "brazilian" else "portuguese"
+            "ro" -> "romanian"
+            "ru" -> "russian"
+            "es" -> if (country in latinAmerica) "latam" else "spanish"
+            "sv" -> "swedish"
+            "th" -> "thai"
+            "tr" -> "turkish"
+            "uk" -> "ukrainian"
+            "vi" -> "vietnamese"
+            "zh" -> when {
+                locale.script == "Hant" -> "tchinese"
+                locale.script == "Hans" -> "schinese"
+                country == "TW" || country == "HK" || country == "MO" -> "tchinese"
+                else -> "schinese"
+            }
+            else -> "english"
+        }
+    }
+}

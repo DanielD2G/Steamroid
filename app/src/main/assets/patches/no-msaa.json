@@ -1,0 +1,31 @@
+{
+  "id": "no-msaa",
+  "version": 1,
+  "name": {
+    "en": "No edge smoothing (MSAA)",
+    "es": "Sin suavizado de bordes (MSAA)"
+  },
+  "about": {
+    "en": "The game smooths edges with MSAA and has no setting for it. Without it the GPU works less and edges look sharper.",
+    "es": "El juego suaviza los bordes con MSAA y no tiene un ajuste para eso. Sin él la GPU trabaja menos y los bordes se ven más marcados."
+  },
+  "changes_image": true,
+  "games": [
+    "1145350"
+  ],
+  "env": {},
+  "args": "/MSAA=false",
+  "results": [
+    {
+      "app": "1145350",
+      "game": "Hades II",
+      "build": "25481925",
+      "patch": 1,
+      "result": "works",
+      "date": "2026-12-24",
+      "black": "7486dd2",
+      "fps": [111, 165],
+      "note": "Same room at 3040x1904: 111 FPS with MSAA, 165 without."
+    }
+  ]
+}
