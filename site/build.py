@@ -32,7 +32,7 @@ def load():
         if not re.fullmatch(r'[a-z0-9-]+', game['slug']) or game['slug'] in slugs:
             raise ValueError(f'{name}: the slug must be unique, in lower case with hyphens')
         slugs.add(game['slug'])
-        if not all(game[k].startswith('https://') for k in ('image', 'cover', 'hero')) or not game['app'].isdigit() or not game['reports']:
+        if not all(game[k].startswith('https://') for k in ('image', 'hero')) or not game['app'].isdigit() or not game['reports']:
             raise ValueError(f'{name}: needs https images, a Steam app id and at least one report')
         if not (SITE / 'shots' / f"{game['slug']}.webp").is_file():
             raise ValueError(f"{name}: needs a real capture in site/shots/{game['slug']}.webp")
@@ -112,24 +112,10 @@ SCREENS = [
 ]
 
 
-def console(data):
-    """The app's home screen with the tested games. Every tile is a plain link; site.js adds the moving focus."""
-    tiles = []
-    for i, game in enumerate(data['games']):
-        report = game['reports'][0]
-        tiles.append(f'''<a class="tile{' on' if not i else ''}" href="{game['slug']}/" data-name="{escape(game['name'])}" data-result="{STATUS[report['status']][0]}, {escape(report['fps'])} FPS at {escape(report['output'])}">
-<img class="cover" src="{escape(game['cover'])}" alt="{escape(game['name'])}"><img class="wide" src="{escape(game['image'])}" alt=""></a>''')
-    first = data['games'][0]
-    report = first['reports'][0]
-    backs = ''.join(f'<img src="{escape(g["hero"])}" alt=""{" class=on" if not i else ""}>' for i, g in enumerate(data['games']))
-    return f'''<div class="tablet"><div class="console" role="group" aria-label="Steamroid's home screen with the games we tested">
-<div class="backs" aria-hidden="true">{backs}</div>
-<div class="top" aria-hidden="true"><span><img src="mark.svg" alt="" width="28" height="28">Steamroid</span><span class="clock">12:09</span></div>
-<div class="shelf">{''.join(tiles)}</div>
-<div class="now"><a class="play" href="{first['slug']}/" aria-label="See how it runs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></a>
-<p aria-live="polite"><strong>{escape(first['name'])}</strong><span>{STATUS[report['status']][0]}, {escape(report['fps'])} FPS at {escape(report['output'])}</span></p></div>
-<div class="hints" aria-hidden="true"><span><kbd>◀</kbd><kbd>▶</kbd>Choose</span><span><kbd>A</kbd>See how it runs</span></div>
-</div></div>'''
+def home_capture(game, device):
+    report = game['reports'][0]
+    return f'''<a class="tablet" href="{game['slug']}/"><img src="home.webp" alt="{escape(game['name'])} on the tablet, with Steamroid's bar showing 165.0 FPS" width="2200" height="1201"></a>
+<p class="under">{escape(game['name'])} running at {escape(report['fps'])} FPS and {escape(report['output'])} on a {escape(device)}. The bar at the top is Steamroid's own.</p>'''
 
 
 def index(data):
@@ -154,11 +140,11 @@ def index(data):
 <div><p class="lead">Steamroid installs the Windows games you own on Steam and runs them on your Android device. No PC, no streaming.</p>
 <p class="actions"><a class="button go" href="{REPO}/releases">Download the APK</a><a class="button" href="#games">See tested games</a></p></div>
 </section>
-{console(data)}
+{home_capture(data['games'][0], data['devices'][data['games'][0]['reports'][0]['device']]['name'])}
 <section class="play-shots">
 <h2>Running on the tablet, not on a PC</h2>
 <p>Every picture here is a capture from a Lenovo Legion Tab, taken while we tested and cropped, with the frame rate from the game's report.</p>
-<ul class="shots">{''.join(shots)}</ul>
+<ul class="shots">{''.join(shots[1:])}</ul>
 </section>
 <section class="tour">
 <h2>It feels like a console</h2>
@@ -264,6 +250,7 @@ def build(out):
         shutil.copyfile(SITE / name, out / name)
     shutil.copyfile(ROOT / 'artwork/steamroid-mark.svg', out / 'mark.svg')
     shutil.copyfile(ROOT / 'app/src/main/res/font/figtree.ttf', out / 'figtree.ttf')
+    shutil.copyfile(SITE / 'home.webp', out / 'home.webp')
     for folder in ('shots', 'screens'):
         shutil.copytree(SITE / folder, out / folder, dirs_exist_ok=True)
     (out / 'index.html').write_text(index(data), 'utf-8')

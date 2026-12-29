@@ -37,7 +37,6 @@
           "how": "Average of two 60-second captures, counting the frames shown on the screen."
         }
       ],
-      "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1145350/2ba105370a00877459144db0dd68af5f2d338429/library_capsule.jpg",
       "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1145350/2d2e4115cc8ef9a9f64164714a6f18112dd4831a/library_hero.jpg",
       "shot": "The Crossroads",
       "shot_fps": "165"
@@ -68,7 +67,6 @@
           "how": "Average of two 60-second captures, counting the frames shown on the screen. The frame rate was capped at 80 FPS."
         }
       ],
-      "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/588650/library_600x900.jpg",
       "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/588650/library_hero.jpg",
       "shot": "The flask room",
       "shot_fps": "80"
@@ -101,7 +99,6 @@
           "how": "Average of two 60-second captures per scene, counting the frames shown on the screen."
         }
       ],
-      "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4231820/a296479a772d37cfb6c36c59059b72d663abca38/library_capsule.jpg",
       "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4231820/a86259a3a341818b144f97400c4cc5b3db0e708e/library_hero.jpg",
       "shot": "The blue mirror",
       "shot_fps": "129–130"
@@ -130,7 +127,6 @@
           "how": "Reported by a player, not measured with captures."
         }
       ],
-      "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2215430/library_600x900.jpg",
       "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2215430/library_hero.jpg",
       "shot": "Riding at night",
       "shot_fps": "30"
@@ -166,7 +162,6 @@
           "how": "The game's benchmark with external cooling. Expect noticeable pauses in busy scenes. The game nearly fills this tablet's 12 GB of memory, which adds to them, so we expect a device with 16 GB or more to run it better. We have not tried one."
         }
       ],
-      "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/6399de67cce3cecadce7900e03f6e09ff910a235/library_capsule.jpg",
       "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/cf8cec802dc47d0f24b75f9eee135e96812e2652/library_hero.jpg",
       "shot": "Arasaka Tower",
       "shot_fps": "30"
