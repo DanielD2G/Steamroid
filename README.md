@@ -46,8 +46,8 @@ Large games such as Cyberpunk 2077 nearly fill those 12 GB, which adds to their 
 <!-- games -->
 | Game | Result | Resolution | Frame rate |
 | :--- | :--- | :--- | :--- |
-| **[Hades II](https://danield2g.github.io/Steamroid/hades-ii/)** | 🟢 Playable | 3040 × 1904 | 165 FPS |
-| **[Dead Cells](https://danield2g.github.io/Steamroid/dead-cells/)** | 🟢 Playable | 3040 × 1904 | 80 FPS |
+| **[Hades II](https://danield2g.github.io/Steamroid/hades-ii/)** | 🟢 Playable | 3040 × 1904 | 165+ FPS |
+| **[Dead Cells](https://danield2g.github.io/Steamroid/dead-cells/)** | 🟢 Playable | 3040 × 1904 | 165+ FPS |
 | **[Castlevania: Belmont's Curse](https://danield2g.github.io/Steamroid/castlevania-belmonts-curse/)** | 🟢 Playable | 1920 × 1080 | 62–130 FPS |
 | **[Ghost of Tsushima Director's Cut](https://danield2g.github.io/Steamroid/ghost-of-tsushima/)** | 🟢 Playable | 1920 × 1080 | 30 FPS |
 | **[Cyberpunk 2077](https://danield2g.github.io/Steamroid/cyberpunk-2077/)** | 🟠 Playable with stutter | 1920 × 1080 | 30 FPS |

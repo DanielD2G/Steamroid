@@ -169,6 +169,7 @@ def index(data):
 </ul>
 <p class="none" role="status" hidden>No game here matches. Try another name or choose All.</p>
 <p class="note">Playable means we reached gameplay and could play the scenes listed. Other levels, game updates and devices may behave differently.</p>
+<p class="note">165+ means the game reached the limit of our 165 Hz screen.</p>
 <p class="note">Our tablet has 12 GB of memory. Large games such as Cyberpunk 2077 nearly fill it, so more memory should help them.</p>
 </section>
 <section class="works">
