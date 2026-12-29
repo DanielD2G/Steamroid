@@ -1,15 +1,65 @@
-# <img src="app/src/main/res/drawable-nodpi/logo.png" width="44" height="44" align="absmiddle" alt=""> Steamroid
+<p align="center">
+  <img src="artwork/banner.svg" width="100%" alt="Steamroid: your Steam library, on Android">
+</p>
+
+<p align="center">
+  <strong>Play the Windows games of your Steam library on an Android device.</strong>
+</p>
+
+<p align="center">
+  <a href="https://github.com/DanielD2G/Steamroid/releases"><strong>Download</strong></a> &nbsp;·&nbsp;
+  <a href="https://danield2g.github.io/Steamroid/">Tested games</a> &nbsp;·&nbsp;
+  <a href="#building">Building</a> &nbsp;·&nbsp;
+  <a href="#license-and-credits">License and credits</a>
+</p>
 
 Steamroid opens your Steam library on Android and runs the Windows games with [Black](https://github.com/DanielD2G/black). It is an ordinary Android app: it installs no Linux system, no Proton and no Steam desktop client.
 
-- Signs in to Steam with the QR code or with an account name and password, installs and updates games, and keeps saves in step with Steam's cloud.
-- Also opens Windows games that you add from a folder.
+<table>
+  <tr>
+    <td width="50%"><img src="artwork/home.webp" alt="Home, with the recent games in a row and the first one selected"></td>
+    <td width="50%"><img src="artwork/game-page.webp" alt="A game's page, with Play, its facts and its settings"></td>
+  </tr>
+  <tr>
+    <td align="center">Home, made for a controller</td>
+    <td align="center">A game's page</td>
+  </tr>
+</table>
 
-It needs Android 12 or later and an ARM64 device.
+<sub>Screens drawn with a sample library and no artwork.</sub>
+
+## What it does
+
+- **Your library.** Signs in to Steam with the QR code or with an account name and password, and installs and updates your games.
+- **Your saves.** Keeps them in step with Steam's cloud. If both sides changed, it asks you.
+- **Your picture.** Sets the resolution, frame limit, scaling and generated frames for each game.
+- **Other games.** Opens Windows games that you add from a folder.
+
+You supply your own games. Games with anti-cheat do not open, and many others have not been tried.
+
+## Tested games
+
+All on a Lenovo Legion Tab Gen 5 (Snapdragon 8 Elite Gen 5, Adreno 840). Open a game for the hardware, the settings and how we measured it.
+
+<!-- games -->
+| Game | Result | Resolution | Frame rate |
+| :--- | :--- | :--- | :--- |
+| **[Hades II](https://danield2g.github.io/Steamroid/hades-ii/)** | 🟢 Playable | 3040 × 1904 | 165 FPS |
+| **[Dead Cells](https://danield2g.github.io/Steamroid/dead-cells/)** | 🟢 Playable | 3040 × 1904 | 80 FPS |
+| **[Castlevania: Belmont's Curse](https://danield2g.github.io/Steamroid/castlevania-belmonts-curse/)** | 🟢 Playable | 1920 × 1080 | 62–130 FPS |
+| **[Ghost of Tsushima Director's Cut](https://danield2g.github.io/Steamroid/ghost-of-tsushima/)** | 🟢 Playable | 1920 × 1080 | 30 FPS |
+| **[Cyberpunk 2077](https://danield2g.github.io/Steamroid/cyberpunk-2077/)** | 🟠 Playable with stutter | 1920 × 1080 | 30 FPS |
+<!-- /games -->
 
 ## Installing
 
-Download the APK from [Releases](https://github.com/DanielD2G/Steamroid/releases) and open it on the device. An APK that you build yourself is signed with Android's public test key, so neither installs over the other.
+It needs Android 12 or later and an ARM64 device.
+
+1. Download the APK from [Releases](https://github.com/DanielD2G/Steamroid/releases) and open it on the device.
+2. Sign in to Steam.
+3. Install a game and press Play.
+
+An APK that you build yourself has another signature (Android's public test key), so it does not install over the one from Releases, nor the other way round.
 
 ## Building
 

@@ -1,0 +1,114 @@
+{
+  "devices": {
+    "legion-tab-gen5": {
+      "name": "Lenovo Legion Tab Gen 5",
+      "model": "TB323FU",
+      "processor": "Snapdragon 8 Elite Gen 5 (SM8850P)",
+      "gpu": "Adreno 840, Vulkan 1.4",
+      "screen": "3040 × 1904, up to 165 Hz",
+      "android": "17"
+    }
+  },
+  "games": [
+    {
+      "app": "1145350",
+      "slug": "hades-ii",
+      "name": "Hades II",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1145350/header.jpg",
+      "reports": [
+        {
+          "device": "legion-tab-gen5",
+          "date": "2026-12",
+          "black": "RC3 development build",
+          "status": "playable",
+          "output": "3040 × 1904",
+          "fps": "165",
+          "scenes": [["The Crossroads", "165 FPS"]],
+          "steamroid": [["Display", "165 Hz"], ["Patches", "None"]],
+          "game_settings": [],
+          "how": "Average of two 60-second captures, counting the frames shown on the screen."
+        }
+      ]
+    },
+    {
+      "app": "588650",
+      "slug": "dead-cells",
+      "name": "Dead Cells",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/588650/header.jpg",
+      "reports": [
+        {
+          "device": "legion-tab-gen5",
+          "date": "2026-12",
+          "black": "RC3 development build",
+          "status": "playable",
+          "output": "3040 × 1904",
+          "fps": "80",
+          "scenes": [["Flask room", "80 FPS"]],
+          "steamroid": [["Display", "165 Hz"], ["Patches", "None"]],
+          "game_settings": [],
+          "how": "Average of two 60-second captures, counting the frames shown on the screen. The frame rate was capped at 80 FPS."
+        }
+      ]
+    },
+    {
+      "app": "4231820",
+      "slug": "castlevania-belmonts-curse",
+      "name": "Castlevania: Belmont's Curse",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4231820/6b65aec2c398006aea8b76e1463cc34d0e4ba68b/header.jpg",
+      "reports": [
+        {
+          "device": "legion-tab-gen5",
+          "date": "2026-12",
+          "black": "RC3 development build",
+          "status": "playable",
+          "output": "1920 × 1080",
+          "fps": "62–130",
+          "scenes": [["The dock", "62–63 FPS"], ["Blue mirror", "129–130 FPS"]],
+          "steamroid": [["Display", "165 Hz"], ["Patches", "None"]],
+          "game_settings": [],
+          "how": "Average of two 60-second captures per scene, counting the frames shown on the screen."
+        }
+      ]
+    },
+    {
+      "app": "2215430",
+      "slug": "ghost-of-tsushima",
+      "name": "Ghost of Tsushima Director's Cut",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2215430/header.jpg",
+      "reports": [
+        {
+          "device": "legion-tab-gen5",
+          "date": "2026-12",
+          "black": "RC3 development build",
+          "status": "playable",
+          "output": "1920 × 1080",
+          "fps": "30",
+          "scenes": [["During play", "30 FPS"]],
+          "steamroid": [],
+          "game_settings": [["Upscaling", "FSR on"]],
+          "how": "Reported by a player, not measured with captures."
+        }
+      ]
+    },
+    {
+      "app": "1091500",
+      "slug": "cyberpunk-2077",
+      "name": "Cyberpunk 2077",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/header.jpg",
+      "reports": [
+        {
+          "device": "legion-tab-gen5",
+          "date": "2026-12",
+          "black": "RC3 development build",
+          "status": "stutters",
+          "output": "1920 × 1080",
+          "fps": "30",
+          "scenes": [["Built-in benchmark, average", "29.8 FPS"], ["Slowest five seconds", "27.8 FPS"], ["Longest pause", "100 ms"]],
+          "steamroid": [["Display", "120 Hz"], ["Frame limit", "30 FPS"], ["Frame generation", "Off"], ["Patches", "Fewer game threads"]],
+          "game_settings": [["Preset", "Low"], ["Upscaling", "FSR 2, Performance"]],
+          "how": "The game's benchmark with external cooling. Expect noticeable pauses in busy scenes."
+        }
+      ]
+    }
+  ]
+}
