@@ -32,8 +32,10 @@ def load():
         if not re.fullmatch(r'[a-z0-9-]+', game['slug']) or game['slug'] in slugs:
             raise ValueError(f'{name}: the slug must be unique, in lower case with hyphens')
         slugs.add(game['slug'])
-        if not game['image'].startswith('https://') or not game['app'].isdigit() or not game['reports']:
-            raise ValueError(f'{name}: needs an https image, a Steam app id and at least one report')
+        if not all(game[k].startswith('https://') for k in ('image', 'cover', 'hero')) or not game['app'].isdigit() or not game['reports']:
+            raise ValueError(f'{name}: needs https images, a Steam app id and at least one report')
+        if not (SITE / 'shots' / f"{game['slug']}.webp").is_file():
+            raise ValueError(f"{name}: needs a real capture in site/shots/{game['slug']}.webp")
         for report in game['reports']:
             if set(report) != REPORT:
                 raise ValueError(f'{name}: missing or unknown fields {sorted(set(report) ^ REPORT)}')
@@ -77,7 +79,7 @@ def page(title, description, body, up='', script=''):
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
 <a class="brand" href="{up or './'}"><img src="{up}mark.svg" alt="" width="32" height="32">Steamroid</a>
-<nav aria-label="Site"><a href="{REPO}/releases">Download</a><a href="{REPO}">Source code</a></nav>
+<nav aria-label="Site"><a href="{up or './'}#games">Games</a><a href="{REPO}/releases">Download</a><a href="{REPO}">Source code</a></nav>
 </header>
 <main id="main">
 {body}
@@ -94,8 +96,38 @@ def status(report):
     return f'<span class="status {report["status"]}">{STATUS[report["status"]][0]}</span>'
 
 
+SCREENS = [
+    ('game-page', 'Press Play', 'A game opens straight from its page. There is no desktop in between.'),
+    ('library', 'Browse your library', 'Everything your Steam account owns, installed or not, ready for a controller or your fingers.'),
+    ('game-settings', 'Tune each game', 'Resolution, scaling, frame limit and generated frames, for one game or for all of them.'),
+    ('panel', 'Change things while you play', 'Open the panel over the game to see the frame rate and adjust the picture.'),
+    ('downloads', 'Follow your downloads', 'Pause, resume and see how fast the network and the storage are going.'),
+    ('friends', 'See who is playing', 'Your Steam friends, and the status you choose to show them.'),
+]
+
+
+def console(data):
+    """The app's home screen with the tested games. Every tile is a plain link; site.js adds the moving focus."""
+    tiles = []
+    for i, game in enumerate(data['games']):
+        report = game['reports'][0]
+        tiles.append(f'''<a class="tile{' on' if not i else ''}" href="{game['slug']}/" data-name="{escape(game['name'])}" data-result="{STATUS[report['status']][0]}, {escape(report['fps'])} FPS at {escape(report['output'])}">
+<img class="cover" src="{escape(game['cover'])}" alt="{escape(game['name'])}"><img class="wide" src="{escape(game['image'])}" alt=""></a>''')
+    first = data['games'][0]
+    report = first['reports'][0]
+    backs = ''.join(f'<img src="{escape(g["hero"])}" alt=""{" class=on" if not i else ""}>' for i, g in enumerate(data['games']))
+    return f'''<div class="tablet"><div class="console" role="group" aria-label="Steamroid's home screen with the games we tested">
+<div class="backs" aria-hidden="true">{backs}</div>
+<div class="top" aria-hidden="true"><span><img src="mark.svg" alt="" width="28" height="28">Steamroid</span><span class="clock">12:09</span></div>
+<div class="shelf">{''.join(tiles)}</div>
+<div class="now"><a class="play" href="{first['slug']}/" aria-label="See how it runs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></a>
+<p aria-live="polite"><strong>{escape(first['name'])}</strong><span>{STATUS[report['status']][0]}, {escape(report['fps'])} FPS at {escape(report['output'])}</span></p></div>
+<div class="hints" aria-hidden="true"><span><kbd>◀</kbd><kbd>▶</kbd>Choose</span><span><kbd>A</kbd>See how it runs</span></div>
+</div></div>'''
+
+
 def index(data):
-    rows = []
+    rows, shots = [], []
     for game in data['games']:
         report = game['reports'][0]
         device = data['devices'][report['device']]['name']
@@ -106,10 +138,31 @@ def index(data):
 <span class="where">{escape(report['output'])}<small>{escape(device)}</small></span>
 <span class="fps"><b>{escape(report['fps'])}</b> FPS</span>
 </a></li>''')
+        shots.append(f'''<li><a href="{game['slug']}/"><img src="shots/{game['slug']}.webp" alt="{escape(game['name'])} running in Steamroid: {escape(game['shot'].lower())}" width="1600" height="900" loading="lazy"><span><strong>{escape(game['name'])}</strong>{escape(game['shot'])}</span></a></li>''')
     used = [key for key in STATUS if any(g['reports'][0]['status'] == key for g in data['games'])]
     tabs = ''.join(f'<button type="button" data-filter="{key}" aria-pressed="false">{STATUS[key][0]}</button>' for key in used)
-    body = f'''<h1>Games that run on Steamroid</h1>
-<p class="lead">Windows games from Steam, tried on real Android devices. Open one to see the hardware and the settings we used.</p>
+    options = ''.join(f'''<li><button type="button" id="tab-{key}" aria-controls="screen-{key}" aria-expanded="{'false' if i else 'true'}"><strong>{title}</strong><span>{text}</span></button>
+<img id="screen-{key}" src="screens/{key}.webp" alt="Steamroid's screen: {title.lower()}" width="1440" height="902" loading="lazy"></li>''' for i, (key, title, text) in enumerate(SCREENS))
+    body = f'''<section class="intro">
+<h1>Your Steam library, on&nbsp;Android</h1>
+<div><p class="lead">Steamroid installs the Windows games you own on Steam and runs them on your Android device. No PC, no streaming.</p>
+<p class="actions"><a class="button go" href="{REPO}/releases">Download the APK</a><a class="button" href="#games">See tested games</a></p></div>
+</section>
+{console(data)}
+<section class="play-shots">
+<h2>Running on the tablet, not on a PC</h2>
+<p>Every picture here is a capture from a Lenovo Legion Tab, taken while we tested and cropped to leave out our readings.</p>
+<ul class="shots">{''.join(shots)}</ul>
+</section>
+<section class="tour">
+<h2>It feels like a console</h2>
+<p>Pick it up with a controller and you never need to touch the screen.</p>
+<ul class="screens">{options}</ul>
+<p class="note">Screens of the app with sample data.</p>
+</section>
+<section id="games" class="tested">
+<h2>Games we tested</h2>
+<p>Open one to see the hardware and the settings we used.</p>
 <div class="find" hidden>
 <div class="tabs" role="group" aria-label="Result"><button type="button" data-filter="" aria-pressed="true">All</button>{tabs}</div>
 <input type="search" placeholder="Search games or devices" aria-label="Search games or devices">
@@ -118,12 +171,22 @@ def index(data):
 {chr(10).join(rows)}
 </ul>
 <p class="none" role="status" hidden>No game here matches. Try another name or choose All.</p>
-<section class="about">
-<h2>What the results mean</h2>
-<p><strong>Playable</strong> means we reached gameplay and could play the scenes listed. Other levels, game updates and devices may behave differently.</p>
-<p>The resolution is the one sent to the screen. A game that upscales draws at a lower one.</p>
+<p class="note">Playable means we reached gameplay and could play the scenes listed. Other levels, game updates and devices may behave differently.</p>
+</section>
+<section class="how">
+<div><h2>How it works</h2>
+<p>Steamroid signs in to your account, downloads your games from Steam and keeps your saves in step with Steam's cloud.</p>
+<p>When you press Play, <a href="https://github.com/DanielD2G/black">Black</a> runs the Windows game directly on Android: it translates the processor's instructions to ARM and Direct3D to Vulkan. There is no Linux system, Proton or Steam desktop client to install.</p>
+<p>Both are open source and still early. Games with anti-cheat do not open, and most others have not been tried yet.</p></div>
+<div><h2>Install it</h2>
+<ol>
+<li>Check that you have Android 12 or later on an ARM64 device.</li>
+<li><a href="{REPO}/releases">Download the APK</a> and open it.</li>
+<li>Sign in to Steam with the QR code or your password.</li>
+<li>Install a game and press Play.</li>
+</ol></div>
 </section>'''
-    return page('Games that run on Steamroid', 'Windows games tried on Android with Steamroid: frame rates, hardware and settings.',
+    return page('Steamroid: your Steam library, on Android', 'Install the Windows games you own on Steam and play them on Android. See screenshots and tested games.',
                 body, script='<script src="site.js"></script>\n')
 
 
@@ -161,12 +224,13 @@ def game_page(data, game, patches):
 <ul>{''.join(items)}</ul></section>''')
     first = game['reports'][0]
     body = f'''<div class="hero">
-<img class="glow" src="{escape(game['image'])}" alt="">
+<img class="glow" src="{escape(game['hero'])}" alt="">
 <img class="art" src="{escape(game['image'])}" alt="" width="460" height="215">
 <div><h1>{escape(game['name'])}</h1>
 <p>{status(first)}<span class="big"><b>{escape(first['fps'])}</b> FPS at {escape(first['output'])}</span></p>
-<p class="actions"><a class="button" href="../">All games</a><a class="button" href="https://store.steampowered.com/app/{game['app']}/">See on Steam</a></p></div>
+<p class="actions"><a class="button" href="../#games">All games</a><a class="button" href="https://store.steampowered.com/app/{game['app']}/">See on Steam</a></p></div>
 </div>
+<figure><img src="../shots/{game['slug']}.webp" alt="{escape(game['name'])} running in Steamroid" width="1600" height="900"><figcaption>{escape(game['shot'])}, captured on the tablet while testing.</figcaption></figure>
 {chr(10).join(parts)}'''
     return page(f"{game['name']} on Steamroid", f"{STATUS[first['status']][0]} on Android: {first['fps']} FPS at {first['output']}. Hardware and settings used.", body, '../')
 
@@ -193,6 +257,8 @@ def build(out):
         shutil.copyfile(SITE / name, out / name)
     shutil.copyfile(ROOT / 'artwork/steamroid-mark.svg', out / 'mark.svg')
     shutil.copyfile(ROOT / 'app/src/main/res/font/figtree.ttf', out / 'figtree.ttf')
+    for folder in ('shots', 'screens'):
+        shutil.copytree(SITE / folder, out / folder, dirs_exist_ok=True)
     (out / 'index.html').write_text(index(data), 'utf-8')
     for game in data['games']:
         (out / game['slug']).mkdir(exist_ok=True)

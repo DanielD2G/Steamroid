@@ -23,12 +23,22 @@
           "status": "playable",
           "output": "3040 × 1904",
           "fps": "165",
-          "scenes": [["The Crossroads", "165 FPS"]],
-          "steamroid": [["Display", "165 Hz"], ["Patches", "None"]],
-          "game_settings": [],
+          "scenes": [
+            ["The Crossroads", "165 FPS"]
+          ],
+          "steamroid": [
+            ["Display", "165 Hz"],
+            ["Patches", "None"]
+          ],
+          "game_settings": [
+            ["Graphics", "Maximum"]
+          ],
           "how": "Average of two 60-second captures, counting the frames shown on the screen."
         }
-      ]
+      ],
+      "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1145350/2ba105370a00877459144db0dd68af5f2d338429/library_capsule.jpg",
+      "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1145350/2d2e4115cc8ef9a9f64164714a6f18112dd4831a/library_hero.jpg",
+      "shot": "A room of the Underworld"
     },
     {
       "app": "588650",
@@ -43,12 +53,22 @@
           "status": "playable",
           "output": "3040 × 1904",
           "fps": "80",
-          "scenes": [["Flask room", "80 FPS"]],
-          "steamroid": [["Display", "165 Hz"], ["Patches", "None"]],
-          "game_settings": [],
+          "scenes": [
+            ["Flask room", "80 FPS"]
+          ],
+          "steamroid": [
+            ["Display", "165 Hz"],
+            ["Patches", "None"]
+          ],
+          "game_settings": [
+            ["Graphics", "Maximum"]
+          ],
           "how": "Average of two 60-second captures, counting the frames shown on the screen. The frame rate was capped at 80 FPS."
         }
-      ]
+      ],
+      "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/588650/library_600x900.jpg",
+      "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/588650/library_hero.jpg",
+      "shot": "The flask room"
     },
     {
       "app": "4231820",
@@ -63,12 +83,24 @@
           "status": "playable",
           "output": "1920 × 1080",
           "fps": "62–130",
-          "scenes": [["The dock", "62–63 FPS"], ["Blue mirror", "129–130 FPS"]],
-          "steamroid": [["Display", "165 Hz"], ["Patches", "None"]],
-          "game_settings": [],
+          "scenes": [
+            ["The dock", "62–63 FPS"],
+            ["Blue mirror", "129–130 FPS"]
+          ],
+          "steamroid": [
+            ["Display", "165 Hz"],
+            ["Patches", "None"]
+          ],
+          "game_settings": [
+            ["Graphics", "Maximum"],
+            ["Resolution", "1920 × 1080"]
+          ],
           "how": "Average of two 60-second captures per scene, counting the frames shown on the screen."
         }
-      ]
+      ],
+      "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4231820/a296479a772d37cfb6c36c59059b72d663abca38/library_capsule.jpg",
+      "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4231820/a86259a3a341818b144f97400c4cc5b3db0e708e/library_hero.jpg",
+      "shot": "The blue mirror"
     },
     {
       "app": "2215430",
@@ -83,12 +115,20 @@
           "status": "playable",
           "output": "1920 × 1080",
           "fps": "30",
-          "scenes": [["During play", "30 FPS"]],
+          "scenes": [
+            ["During play", "30 FPS"]
+          ],
           "steamroid": [],
-          "game_settings": [["Upscaling", "FSR on"]],
+          "game_settings": [
+            ["Preset", "Low"],
+            ["Upscaling", "FSR"]
+          ],
           "how": "Reported by a player, not measured with captures."
         }
-      ]
+      ],
+      "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2215430/library_600x900.jpg",
+      "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2215430/library_hero.jpg",
+      "shot": "Riding at night"
     },
     {
       "app": "1091500",
@@ -103,12 +143,27 @@
           "status": "stutters",
           "output": "1920 × 1080",
           "fps": "30",
-          "scenes": [["Built-in benchmark, average", "29.8 FPS"], ["Slowest five seconds", "27.8 FPS"], ["Longest pause", "100 ms"]],
-          "steamroid": [["Display", "120 Hz"], ["Frame limit", "30 FPS"], ["Frame generation", "Off"], ["Patches", "Fewer game threads"]],
-          "game_settings": [["Preset", "Low"], ["Upscaling", "FSR 2, Performance"]],
+          "scenes": [
+            ["Built-in benchmark, average", "29.8 FPS"],
+            ["Slowest five seconds", "27.8 FPS"],
+            ["Longest pause", "100 ms"]
+          ],
+          "steamroid": [
+            ["Display", "120 Hz"],
+            ["Frame limit", "30 FPS"],
+            ["Frame generation", "Off"],
+            ["Patches", "Fewer game threads"]
+          ],
+          "game_settings": [
+            ["Preset", "Low"],
+            ["Upscaling", "FSR 2, Performance"]
+          ],
           "how": "The game's benchmark with external cooling. Expect noticeable pauses in busy scenes."
         }
-      ]
+      ],
+      "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/6399de67cce3cecadce7900e03f6e09ff910a235/library_capsule.jpg",
+      "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/cf8cec802dc47d0f24b75f9eee135e96812e2652/library_hero.jpg",
+      "shot": "Arasaka Tower"
     }
   ]
 }

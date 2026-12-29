@@ -26,7 +26,7 @@ Steamroid opens your Steam library on Android and runs the Windows games with [B
   </tr>
 </table>
 
-<sub>Screens drawn with a sample library and no artwork.</sub>
+<sub>Screens of the app with a sample library. The artwork belongs to its owners.</sub>
 
 ## What it does
 

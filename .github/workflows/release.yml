@@ -35,8 +35,9 @@ jobs:
           restore-keys: robolectric-
       - name: Test the tools
         run: python3 -m unittest discover -s tools/tests
+      # Maven Central often refuses the large files that Robolectric asks for from here, so they come from Google's mirror.
       - name: Test and lint the app
-        run: ./gradlew -PskipRust=true -PskipBlack=true :app:testDebugUnitTest :app:lintVitalRelease --continue
+        run: ./gradlew -PskipRust=true -PskipBlack=true -ProbolectricMavenMirror=https://maven-central.storage-download.googleapis.com/maven2 :app:testDebugUnitTest :app:lintVitalRelease --continue
 
   build:
     runs-on: ubuntu-24.04
