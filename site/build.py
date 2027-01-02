@@ -134,8 +134,8 @@ def index(data):
 <div><p class="lead">Steamroid installs the Windows games you own on Steam and runs them on your Android device. No PC, no streaming.</p>
 <p class="actions"><a class="button go" href="{REPO}/releases">Download the APK</a><a class="button" href="#games">See tested games</a></p></div>
 </section>
-<div class="tablet"><img src="home.webp" alt="Steamroid's home: the recent games in a row, Play under the chosen one and the news below" width="2210" height="1150"></div>
-<p class="under">Steamroid's home, drawn by the app with sample data.</p>
+<div class="tablet"><img src="home.webp" alt="Steamroid's home: the recent games in a row, Play under the chosen one and the news below" width="2210" height="1404"></div>
+<p class="under">Steamroid's home on a Lenovo Legion tablet.</p>
 <section id="hardware" class="needs">
 <h2>What you need</h2>
 <p>We recommend an Adreno 840. It is the only GPU we have tested, so we do not know how games run on other hardware.</p>

@@ -124,7 +124,8 @@ internal fun ProfilePage(modifier: Modifier) {
                 Avatar(profile, 104.dp, shape = RectangleShape)
                 Column(Modifier.weight(1f).padding(horizontal = 14.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                     Text(profile.name, fontSize = 22.sp, fontWeight = FontWeight.Bold, color = DeckColors.white, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Text(stringResource(SteamPeople.status.label), fontSize = 15.sp, color = StatusInk.of(SteamPeople.status))
+                    if (SteamPeople.offline) Text(stringResource(R.string.black_no_connection), fontSize = 15.sp, color = DeckColors.dim)
+                    else Text(stringResource(SteamPeople.status.label), fontSize = 15.sp, color = StatusInk.of(SteamPeople.status))
                     SteamFacts.level?.let { Level(it, SteamFacts.badge) }
                 }
                 if (!stacked) Row(Modifier.padding(end = 14.dp), content = view)

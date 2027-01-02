@@ -67,9 +67,19 @@ object SteamLogin {
         account?.let { SteamFiles.home(context, it.id).deleteRecursively() }
     }
 
+    /** The player signs out: what an earlier version of the app had saved is not taken over again either. */
+    fun leave(context: Context) {
+        prefs(context).edit().putBoolean(LEFT, true).commit()
+        forget(context)
+    }
+
+    private const val LEFT = "left"
+    private fun prefs(context: Context) = context.getSharedPreferences("steam-login", Context.MODE_PRIVATE)
+
     /** Takes over the sign-in of the Linux client that earlier versions of the app ran. */
     fun adopt(context: Context): Boolean {
         if (file(context).exists()) return true
+        if (prefs(context).getBoolean(LEFT, false)) return false
         val home = OldLinux.home(context)
         if (!File(home, ".local/share/Steam/config/loginusers.vdf").isFile || !StoresNative.ensureLoaded()) return false
         val lines = SteamNative.nativeSavedLogin(JSONArray().put(File(home, ".local/share/Steam").path).toString(),

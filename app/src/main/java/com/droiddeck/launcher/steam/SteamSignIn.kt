@@ -73,11 +73,13 @@ object SteamSignIn {
     fun signOut(context: Context) {
         val app = context.applicationContext
         work {
-            SteamEngine.forget()
-            SteamLogin.forget(app)
+            // The engine may be waiting for the network, and until the login is gone a refresh would show the account again.
+            SteamLogin.leave(app)
             SteamProfile.refresh(app)
+            SteamStore.forgetLibrary(app)
             SteamStore.syncAccount(app)
             synchronized(this) { current.value = State.Idle }
+            SteamEngine.forget()
         }
     }
 

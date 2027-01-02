@@ -5,6 +5,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.droiddeck.launcher.R
+import com.droiddeck.launcher.stores.Store
 import com.droiddeck.launcher.stores.StoresState
 import com.droiddeck.launcher.stores.steam.SteamEngine
 import com.droiddeck.launcher.stores.steam.SteamStore
@@ -56,6 +57,9 @@ object SteamPeople {
         private set
     var reachable by mutableStateOf(true)
         private set
+    /** Steam does not answer, which says nothing about the account. */
+    var offline by mutableStateOf(false)
+        private set
 
     private val lock = Object()
     /** Changes to retire the thread that watches. */
@@ -105,8 +109,9 @@ object SteamPeople {
             val signIn = SteamEngine.signIn(context)
             if (!signIn.optBoolean("ok")) {
                 val error = signIn.optString("error")
-                StoresState.post { reachable = false }
-                if (SteamStore.isSignInError(error)) {
+                val refusedLogin = SteamStore.isSignInError(error)
+                StoresState.post { reachable = false; offline = !refusedLogin && error != SteamEngine.BUSY }
+                if (refusedLogin) {
                     SteamStore.signInFailed(context, error)
                     // Asked again it refuses again, until the player signs in.
                     val refused = SteamEngine.attempted
@@ -117,6 +122,10 @@ object SteamPeople {
             if (SteamEngine.sessions != session) {
                 session = SteamEngine.sessions
                 since = 0
+                StoresState.post {
+                    offline = false
+                    if (StoresState.problems.containsKey(Store.STEAM)) SteamStore.syncLibrary(context, false)
+                }
                 SteamEngine.showAs(chosen(context).id)
             }
             val answer = SteamEngine.people(since, WAIT_MS)

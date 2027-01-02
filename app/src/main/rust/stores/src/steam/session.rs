@@ -163,7 +163,9 @@ fn connect_to(url: &str, ca_bundle_path: &str) -> Result<Arc<CMClientRuntime>, S
     if !runtime.connect(url) {
         return Err("logon_failed: connect".to_string());
     }
-    if !wait_until(CONNECT_TIMEOUT, || core.state() == ClientState::Connected) {
+    // Without a network the connection fails at once, and waiting out the limit would hold up everything else.
+    wait_until(CONNECT_TIMEOUT, || core.state() != ClientState::Connecting);
+    if core.state() != ClientState::Connected {
         runtime.disconnect();
         return Err("logon_failed: CM did not answer".to_string());
     }
@@ -666,5 +668,17 @@ impl Session {
             return CodeResolution::AccessDenied;
         }
         CodeResolution::Unavailable
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_connection_refused_at_once_is_not_waited_for() {
+        let started = Instant::now();
+        assert!(connect_to("wss://127.0.0.1:1", "").is_err());
+        assert!(started.elapsed() < Duration::from_secs(5));
     }
 }

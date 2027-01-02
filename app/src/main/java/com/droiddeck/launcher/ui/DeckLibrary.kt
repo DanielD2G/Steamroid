@@ -214,7 +214,7 @@ internal fun DeckLibrary(s: FrontEndState, a: FrontEndActions, onOpen: (String) 
         val tileWidth = if (maxWidth < 520.dp) 104.dp else if (maxHeight - footer > 640.dp) 156.dp else 132.dp
         Column(Modifier.fillMaxSize().padding(top = DeckTopBarHeight)) {
             LibraryBar(s, a, all, tabs, tab, side) { LibraryView.tab = it }
-            StoresState.status[Store.STEAM]?.takeIf { signedIn }?.let {
+            (if (com.droiddeck.launcher.steam.SteamPeople.offline) stringResource(R.string.black_no_connection) else StoresState.status[Store.STEAM])?.takeIf { signedIn }?.let {
                 Text(it, fontSize = 12.sp, color = DeckColors.dim, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(horizontal = side, vertical = 2.dp))
             }
             val askSignIn = !signedIn && StoresState.accountsLoaded && tab == LibraryTab.AVAILABLE
